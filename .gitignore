@@ -1,0 +1,44 @@
+# Виртуальная среда
+venv/
+env/
+ENV/
+
+# Файлы Python
+pip/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.coverage
+htmlcov/
+test_ocr.py
+
+# Файлы Excel (ваши результаты)
+*.xlsx
+*.xls
+
+# Логи
+*.log
+
+# VS Code
+.vscode/
+
+# Environment variables
+.env
+
+# OCR Cache
+ocr_cache/
+
+
+photos/
+output/
+
+
+advanter_vizitka.jpeg
+test_card.jpg
+
+*.jpg
+*.jpeg
+*.png
