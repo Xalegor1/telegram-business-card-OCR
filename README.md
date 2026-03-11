@@ -1,144 +1,154 @@
-# 🤖 VizitochnikBot - Telegram бот для распознавания визиток
+# VizitochnikBot — Business Card Recognition Bot
 
-Умный Telegram-бот для автоматического распознавания и сохранения контактных данных с визиток с использованием OCR и AI.
+A smart Telegram bot for automatically recognising and saving contact information from business cards using OCR and AI.
 
-## ✨ Основные возможности
+---
 
-### 📸 Распознавание визиток
-- **OCR распознавание** текста с помощью PaddleOCR (русский язык)
-- **AI-анализ** через DeepSeek API для извлечения структурированных данных
-- **Умные исправления OCR** - автоматическое исправление путаницы латиница/кириллица
-- **Fallback система** с библиотекой Natasha для улучшения ФИО
-- **Умная обработка** русских ФИО с разделением на фамилию, имя, отчество
+## ✨ Features
 
-### 💾 Сохранение данных
-- **Excel файл** с автоматической нумерацией и форматированием
-- **Кликабельные ссылки** на фото визиток прямо в Excel
-- **Структурированные данные**: ФИО, компания, должность, телефоны, email, сайт, адрес
+### 📸 Business Card Recognition
+- OCR text recognition powered by **PaddleOCR** (Russian language support)
+- AI-driven data extraction via **DeepSeek API** for structured output
+- Smart OCR corrections — automatic fix for Latin/Cyrillic character confusion
+- Fallback system using the **Natasha** library for improved name parsing
+- Intelligent handling of Russian full names — splits into last name, first name, and patronymic
 
-### 🚀 Производительность
-- **Кэширование OCR** - повторная обработка одинаковых фото в 2 раза быстрее
+### 💾 Data Storage
+- Excel file with automatic numbering and formatting
+- Clickable links to business card photos directly inside Excel
+- Structured data fields: full name, company, job title, phone numbers, email, website, address
 
+### 🚀 Performance
+- OCR caching — reprocessing identical photos is **2x faster**
 
-### 🔒 Безопасность
-- **API ключи в .env** - не хранятся в коде
+### 🔒 Security
+- API keys stored in `.env` — never hardcoded
 
-### 🎨 Удобный интерфейс
-- **Inline кнопки** для быстрого доступа к функциям
-- **Интерактивное меню** с навигацией
-- **Прогресс-индикаторы** при обработке
-- **Детальная статистика** по контактам
+### 🎨 User Interface
+- Inline buttons for quick access to all features
+- Interactive menu with navigation
+- Progress indicators during processing
+- Detailed contact statistics
 
-## 📋 Команды бота
+---
 
-### Основные команды
-- `/start` - Запуск бота и главное меню
+## 📋 Bot Commands
 
+### Main Commands
+- `/start` — Launch the bot and open the main menu
 
-### Интерфейс
-- Все остальные функции доступны через удобные inline кнопки в главном меню
+All other features are accessible via inline buttons in the main menu.
 
-## 🚀 Установка и запуск
+---
 
-### 1. Клонирование репозитория
+## 🚀 Installation & Setup
+
+### 1. Clone the repository
 ```bash
 git clone <your-repo-url>
 cd <your-repo-name>
 ```
 
-### 2. Установка зависимостей
+### 2. Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Настройка переменных окружения
-Создайте файл `.env` на основе `.env.example`:
+### 3. Configure environment variables
+
+Create a `.env` file based on `.env.example`:
 ```bash
 cp .env.example .env
 ```
 
-Заполните `.env` своими ключами:
-```env
+Fill in your keys:
+```
 BOT_TOKEN=your_telegram_bot_token_here
 DEEPSEEK_API_KEY=your_deepseek_api_key_here
 ```
 
-### 4. Получение API ключей
+### 4. Obtain API keys
 
-#### Telegram Bot Token
-1. Найдите [@BotFather](https://t.me/BotFather) в Telegram
-2. Отправьте `/newbot` и следуйте инструкциям
-3. Скопируйте полученный токен в `.env`
+**Telegram Bot Token**
+1. Find `@BotFather` on Telegram
+2. Send `/newbot` and follow the instructions
+3. Copy the token into `.env`
 
-#### DeepSeek API Key
-1. Зарегистрируйтесь на [platform.deepseek.com](https://platform.deepseek.com/)
-2. Создайте API ключ в личном кабинете
-3. Скопируйте ключ в `.env`
+**DeepSeek API Key**
+1. Register at [platform.deepseek.com](https://platform.deepseek.com)
+2. Create an API key in your dashboard
+3. Copy the key into `.env`
 
-
-### 5. Запуск бота
+### 5. Run the bot
 ```bash
 python bot.py
 ```
 
-## 📊 Структура проекта
+---
+
+## 📊 Project Structure
 
 ```
 .
-├── bot.py                  # Основной файл бота
-├── config.py              # Конфигурация и загрузка .env
-├── entity_extractor.py    # Извлечение данных с помощью AI и Natasha как fallback
-├── cache_manager.py       # Управление кэшем OCR
-├── duplicate_checker.py   # Проверка дубликатов
-├── requirements.txt       # Зависимости Python
-├── .env                   # Переменные окружения (не в git)
-├── .env.example          # Пример конфигурации
-├── .gitignore            # Исключения для git
-├── contacts_v5.xlsx      # База контактов (создается автоматически)
-├── photos/               # Папка с фото визиток
-└── ocr_cache/            # Кэш результатов OCR
+├── bot.py                  # Main bot file
+├── config.py               # Configuration and .env loader
+├── entity_extractor.py     # AI + Natasha fallback data extraction
+├── cache_manager.py        # OCR cache management
+├── duplicate_checker.py    # Duplicate contact detection
+├── requirements.txt        # Python dependencies
+├── .env                    # Environment variables (not in git)
+├── .env.example            # Example configuration
+├── .gitignore              # Git exclusions
+├── contacts_v5.xlsx        # Contact database (auto-created)
+├── photos/                 # Business card photo storage
+└── ocr_cache/              # OCR results cache
 ```
-
-## 🎯 Как использовать
-
-### 1. Отправка визитки
-Просто отправьте фото визитки боту. Бот автоматически:
-- Распознает текст
-- Извлечет контактные данные
-- Проверит на дубликаты
-- Сохранит в Excel
-
-### 2. Работа с меню
-Используйте inline кнопки для:
-- Просмотра статистики
-- Экспорта данных
-- Проверки дубликатов
-- Управления кэшем
-
-### 3. Экспорт данных
-Нажмите "📋 Экспорт" для получения Excel файла с:
-- Всеми контактами
-- Кликабельными ссылками на фото
-- Структурированными данными
-
-## 🔧 Технологии
-
-- **aiogram 3.x** - Telegram Bot API
-- **PaddleOCR** - Распознавание текста
-- **DeepSeek API** - AI-анализ данных
-- **Natasha** - Обработка русского языка
-- **pandas + openpyxl** - Работа с Excel
-- **python-dotenv** - Управление переменными окружения
-
-
-
-## 📄 Лицензия
-
-MIT License
-
-## 👨‍💻 Автор
-
-Xalegor1
 
 ---
 
+## 🎯 How to Use
+
+### 1. Send a business card
+Simply send a photo of a business card to the bot. It will automatically:
+- Recognise the text
+- Extract contact details
+- Check for duplicates
+- Save to Excel
+
+### 2. Use the menu
+Use inline buttons to:
+- View statistics
+- Export data
+- Check for duplicates
+- Manage the cache
+
+### 3. Export data
+Press **"📋 Export"** to receive an Excel file containing:
+- All contacts
+- Clickable photo links
+- Structured data fields
+
+---
+
+## 🔧 Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| aiogram 3.x | Telegram Bot API |
+| PaddleOCR | Text recognition |
+| DeepSeek API | AI-powered data extraction |
+| Natasha | Russian language NLP |
+| pandas + openpyxl | Excel file handling |
+| python-dotenv | Environment variable management |
+
+---
+
+## 📄 License
+
+MIT License
+
+---
+
+## 👨‍💻 Author
+
+[Xalegor1](https://github.com/Xalegor1)
